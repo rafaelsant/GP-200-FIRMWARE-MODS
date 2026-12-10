@@ -80,6 +80,12 @@ Ideias para os 4 botões do Chocolate:
 
 Quando o firmware custom da JR existir, acrescentar CCs para: Scene A–D, juntar/separar as saídas A/B da rota e ligar/desligar o caminho B.
 
+## Mais de um controlador (8 botões)
+
+- O NimBLE do ESP32-S3 aceita várias conexões como central (`CONFIG_BT_NIMBLE_MAX_CONNECTIONS` ≥ 2). A ponte pode conectar dois Chocolates ao mesmo tempo, cada um identificado pelo endereço BLE, com o seu próprio mapa (ex.: controlador 1 = presets e tap, controlador 2 = blocos e scenes).
+- Não é preciso ligar um controlador no outro.
+- Chocolate Plus: a saída MIDI TRS dela não serve para a JR (sem entrada MIDI física) e pela USB ela também é dispositivo, então passa pela ponte como a v1. A vantagem é a entrada de pedal de expressão: a ponte converte o pedal em CC (wah/volume), já que a JR não tem pedal de expressão.
+
 ## Ordem de montagem e teste
 
 1. **USB host sozinho:** ao ligar a JR, o log deve mostrar VID/PID, a interface MIDI encontrada e os endpoints. Mandar um PC fixo a cada 5 s e ver a JR trocar de preset.
