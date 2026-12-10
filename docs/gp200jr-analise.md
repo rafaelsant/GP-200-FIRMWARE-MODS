@@ -66,6 +66,14 @@ O que o Custom 0.8 muda no DSP é **só o NAM**:
 
 Como o DSP da JR é igual, **a parte de DSP do NAM deve ser portável direto** (mantendo os 0x2c bytes iniciais da JR).
 
+### Como os efeitos rodam
+
+- Não há chip de DSP separado: o **i.MX RT executa os módulos**. O carregador (`0x3bb0`, código de baixo nível) confere a marca, copia o código para o endereço fixo da família e o resto do módulo para o endereço em `+0x18`, e guarda o módulo em `0x20263384[família]`.
+- Chamadas (`0x3e24`, `0x3e44`): `f1 = +0x1C` aplica os parâmetros; `f2 = +0x20` processa `f2(buf, n, params, r3, &ligado, &x, &y)`, com `buf` estéreo intercalado em float, no lugar.
+- Endereços de código por família: 0x33200, 0x37200, 0x39200, 0x3e600, 0x66200, 0x68200, 0x6b600, 0x6de00, 0x71e00, 0x74e00, 0x77e00. Estado em endereços fixos da OCRAM (0x2020xxxx).
+- Seção 2 = biblioteca de IRs de caixa; seção 3 = presets de fábrica.
+- Simulador offline em [`tools/sim/`](../tools/sim): roda os módulos reais no Unicorn e já faz a rota A→L / B→R.
+
 ## Dual Chain (processador principal)
 
 A Dual Chain **não tem código de áudio novo**: usa o roteamento que o DSP original já tem (o do FX Loop).
