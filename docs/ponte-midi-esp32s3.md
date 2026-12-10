@@ -6,7 +6,7 @@ Objetivo: controlar a GP-200JR com um M-Vave Chocolate (primeira versão), sem c
 Chocolate ))) BLE MIDI ))) ESP32-S3 ── USB host (OTG) ── GP-200JR
 ```
 
-> **Alternativa mais simples:** a M-Vave **Chocolate Plus** tem uma porta USB-A marcada "Puerto de host MIDI" (LED HOST no painel), além de entrada de pedal de expressão e display. Com ela, a JR liga direto no controlador, sem ESP32 e sem computador. A ponte abaixo fica como plano B ou para usar dois controladores / traduzir funções. Ao receber a Plus, testar primeiro se o host dela reconhece a JR (dispositivo composto áudio + MIDI).
+> **Alternativa mais simples:** a M-Vave **Chocolate Plus** tem uma porta USB-A marcada "Puerto de host MIDI" (LED HOST no painel), que é a diferença que importa aqui (a v1 também tem entrada de pedal de expressão TRS, e a JR tem pedal de expressão próprio). Com ela, a JR liga direto no controlador, sem ESP32 e sem computador. A ponte abaixo fica como plano B ou para usar dois controladores / traduzir funções. Ao receber a Plus, testar primeiro se o host dela reconhece a JR (dispositivo composto áudio + MIDI).
 
 ## Por que precisa de uma ponte
 
@@ -86,7 +86,8 @@ Quando o firmware custom da JR existir, acrescentar CCs para: Scene A–D, junta
 
 - O NimBLE do ESP32-S3 aceita várias conexões como central (`CONFIG_BT_NIMBLE_MAX_CONNECTIONS` ≥ 2). A ponte pode conectar dois Chocolates ao mesmo tempo, cada um identificado pelo endereço BLE, com o seu próprio mapa (ex.: controlador 1 = presets e tap, controlador 2 = blocos e scenes).
 - Não é preciso ligar um controlador no outro.
-- Chocolate Plus: a saída MIDI TRS dela não serve para a JR (sem entrada MIDI física) e pela USB ela também é dispositivo, então passa pela ponte como a v1. A vantagem é a entrada de pedal de expressão: a ponte converte o pedal em CC (wah/volume), já que a JR não tem pedal de expressão.
+- Chocolate Plus: a porta USB-A dela é host MIDI, então ela liga direto na JR sem ponte. Com a ponte, ela também pode entrar como segundo controlador pelo Bluetooth.
+- Pedal de expressão: a JR tem o seu, e os Chocolates (v1 e Plus) têm entrada TRS para um pedal extra; a ponte pode repassar o CC desse pedal extra (ex.: volume num pedal, wah no da JR).
 
 ## Ordem de montagem e teste
 
