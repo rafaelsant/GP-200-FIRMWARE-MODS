@@ -1,2 +1,3 @@
 # firmwares e partes extraídas (não versionar binários da Valeton)
 *.bin
+__pycache__/
