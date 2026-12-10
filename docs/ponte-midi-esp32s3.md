@@ -6,6 +6,8 @@ Objetivo: controlar a GP-200JR com um M-Vave Chocolate (primeira versão), sem c
 Chocolate ))) BLE MIDI ))) ESP32-S3 ── USB host (OTG) ── GP-200JR
 ```
 
+> **Alternativa mais simples:** a M-Vave **Chocolate Plus** tem uma porta USB-A marcada "Puerto de host MIDI" (LED HOST no painel), além de entrada de pedal de expressão e display. Com ela, a JR liga direto no controlador, sem ESP32 e sem computador. A ponte abaixo fica como plano B ou para usar dois controladores / traduzir funções. Ao receber a Plus, testar primeiro se o host dela reconhece a JR (dispositivo composto áudio + MIDI).
+
 ## Por que precisa de uma ponte
 
 - A GP-200JR não tem MIDI físico: só recebe MIDI pela USB, e como **dispositivo** USB.
